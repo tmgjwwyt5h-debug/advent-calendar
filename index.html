@@ -144,6 +144,19 @@ a.b{display:inline-block;background:linear-gradient(#f0cd84,#c48a30);color:#2a1d
 #deco .gf.wig{animation:wig .55s}
 @keyframes wig{0%,100%{transform:none}25%{transform:rotate(-9deg) translateY(-5px)}75%{transform:rotate(9deg) translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.fel .tail,.fel .body,#deco .lig{animation:none!important}}
+/* --- Более живой Гринч и праздничные питомцы --- */
+.gr .pup{transform-box:fill-box;transform-origin:center;animation:gLook 5.2s ease-in-out infinite}
+@keyframes gLook{0%,100%{transform:translate(0,0)}22%{transform:translate(-1.7px,-.8px)}48%{transform:translate(1.7px,0)}72%{transform:translate(0,.5px)}}
+.gr[data-s=sit] .gb{transform-origin:60px 140px;animation:gBreath 2.1s ease-in-out infinite}
+.gr[data-s=sit] .ghead{animation:gCurious 3.8s ease-in-out infinite}
+@keyframes gBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.025,.98)}}
+@keyframes gCurious{0%,100%{transform:rotate(-2deg)}35%{transform:rotate(5deg) translateY(-1px)}67%{transform:rotate(-5deg)}}
+.gr[data-s=walk] .gw{animation:gStride .7s ease-in-out infinite}
+.gr[data-s=run] .gw{animation:gStride .32s ease-in-out infinite}
+@keyframes gStride{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-3px)}}
+.gr[data-s=wave] .ghead{animation:gCurious 1.5s ease-in-out infinite}
+.gr[data-s=dance] .ghead{animation:gCurious .6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.gr .pup,.gr .gb,.gr .ghead,.gr .gw{animation:none!important}}
 </style></head><body>
 <div id="tb"></div><main id="app"></main>
 <script>
@@ -171,9 +184,14 @@ const D=[
 ['Ребус','На стене висит картинка с запятыми.','Разгадай ребус.',['узел'],'Запятая перед картинкой убирает первую букву, после неё последнюю. Кавычки убирают две буквы.','','reb'],
 ['Сумма даты','Последнее число в записке: 20261231.','Сложи все цифры числа 20261231.',['17'],'2+0+2+6+1+2+3+1.'],
 ['Чего не съешь','Подозреваемый ответил на допросе загадкой.','Что нельзя съесть на завтрак?',['обед','ужин'],'Это тоже приёмы пищи.'],
-['Аромат','Подозреваемый оставил список странных слов на английском.','b p, vetiver, neroli, amber — описание чего это?',['дух','парфюм'],'Это флакон, у которого есть ноты.','Тех самых наших духов, всё правильно.']];
-const AN=['510','гринч','аскар','квиз','горы','1 декабря','6 (или six)','12','Финес и Ферб','23','Амир подарил шампунь','время','улика','кодовое слово (по умолчанию «котик»): Аскар говорит его по телефону','карта','пятница','Аскар','слойка с яблоком и корицей','узел','17','обед (или ужин)','духов'];
-const T='ЯСМИНАЯЛЮБЛЮТЕБЯВСЕГДА'.split(''),G=[6,1,5,4,6],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+['Аромат','Подозреваемый оставил список странных слов на английском.','b p, vetiver, neroli, amber — описание чего это?',['дух','парфюм'],'Это флакон, у которого есть ноты.','Тех самых наших духов, всё правильно.'],
+["Зеркальная записка","Гринч оставил записку, но расположил буквы задом наперёд.","Прочитай справа налево: АКЛЁ.",["ёлка","елка"],"Начни с последней буквы.","Первая новая улика найдена! 🎄"],
+["Три коробки","В кабинете детектива стоят три коробки: красная, синяя и зелёная.","Подарок не в красной. Синяя пуста. В какой коробке подарок?",["зелён","зелен"],"Исключи две коробки.","Молодец, детектив!"],
+["Следы в лесу","В деле обнаружилась улика из Гравити Фолз: фотография близнецов и загадочного существа.","Как зовут одноглазого треугольного злодея из Гравити Фолз?",["биллшифр","билл","billcipher"],"Его имя начинается на Б.","Мистическая улика у тебя!"],
+["Исчезнувшие следы","Всю ночь шёл снег, а утром на месте преступления ничего не осталось.","Что падает с неба зимой, но тает на ладони?",["снежин","снег"],"У каждой такой ледяной звёздочки свой узор.","Остался всего один день."],
+["Последняя минута","Часы приближаются к полуночи. Все улики собраны, но Гринч оставил последнюю загадку.","Что принято загадывать под бой курантов?",["желан","мечт"],"То, чего ты больше всего хочешь в новом году.","Пусть всё, о чём ты мечтаешь, сбудется. С Новым годом, моя любимая! 💛"]];
+const AN=['510','гринч','аскар','квиз','горы','1 декабря','6 (или six)','12','Финес и Ферб','23','Амир подарил шампунь','время','улика','кодовое слово (по умолчанию «котик»): Аскар говорит его по телефону','карта','пятница','Аскар','слойка с яблоком и корицей','узел','17','обед (или ужин)','духов',"ёлка","зелёная","Билл Шифр","снег / снежинка","желание"];
+const T='ЯСМИНАЯЛЮБЛЮТЕБЯВСЕГДАМИЛАЯ'.split(''),G=[6,1,5,4,6,5],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const $=s=>document.querySelector(s),nz=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,'');
 let S={d:{},h:{}};try{S=JSON.parse(localStorage.getItem((location.hash=='#test'?'adv27t':'adv27y'))||'')||S}catch(e){}
 const save=()=>{try{localStorage.setItem((location.hash=='#test'?'adv27t':'adv27y'),JSON.stringify(S))}catch(e){}syncPush()};
@@ -190,7 +208,7 @@ const cnt=()=>Object.keys(S.d).length;
 function R(){const n=cnt();let h='<h1>Дело № 2027</h1><p class="sub">Для детектива '+CFG.to+' · от '+CFG.from+'</p><div class="bar"><i style="width:'+n/D.length*100+'%"></i></div><div class="grid">';
 D.forEach((d,i)=>{const s=S.d[i]?'ok':isOpen(i)?'av':'lk';h+='<button class="dr '+s+'" data-i="'+i+'" aria-label="День '+(i+CFG.n0)+'">'+(i+CFG.n0)+'<small>'+(s=='ok'?T[i]:s=='av'?'открыть':lbl(i))+'</small></button>'});
 h+='</div><p class="ph">Послание из улик</p><div class="msg">';let k=0;G.forEach(g=>{h+='<div class="w">';for(let j=0;j<g;j++,k++)h+='<span>'+(S.d[k]?T[k]:'·')+'</span>';h+='</div>'});h+='</div>';
-if(n==D.length)h+='<div class="fin"><h2>Дело раскрыто!</h2><p>'+CFG.to+', я люблю тебя всегда.</p><p>'+CFG.gift+'</p></div>';
+if(n==D.length)h+='<div class="fin"><h2>Дело раскрыто!</h2><p>'+CFG.to+', я люблю тебя всегда, милая.</p><p>'+CFG.gift+'</p></div>';
 $('#app').innerHTML=h;document.querySelectorAll('.dr').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(S.d[i]||isOpen(i))day(i);else if(!isOpen(i))b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],200)});
 $('#tb').innerHTML=test?'<div class="test">Режим проверки: все двери открыты, ответы можно подсмотреть <button class="b g" id="ov" style="padding:2px 10px;font-size:12px;margin:0 0 0 8px;color:#fff">Все задания списком</button><button class="b g" id="rs" style="padding:2px 10px;font-size:12px;margin:0 0 0 8px;color:#fff">Сбросить</button></div>':'';if(test){$('#rs').onclick=()=>{S={d:{},h:{}};save();syncWipe();R()};$('#ov').onclick=ovw}}
 function ovw(){document.querySelectorAll('.md').forEach(e=>e.remove());const m=document.createElement('div');m.className='md';m.innerHTML='<div class="mc"><h2>Все '+D.length+' заданий</h2>'+D.map((d,i)=>'<h3 style="margin:1.2em 0 .2em;color:#e3b25c">День '+(i+CFG.n0)+' · '+lbl(i)+' · '+d[0]+'</h3><p style="margin:.2em 0">'+d[1]+'</p><div class="q">'+d[2]+'</div>'+(d[6]?'<img src="'+PH[d[6]]+'" alt="Ребус">':'')+'<p style="margin:.2em 0"><b>Ответ:</b> '+AN[i]+'<br><span style="color:#98a2bd">Подсказка: '+d[4]+' · Буква: «'+T[i]+'»</span></p>').join('')+'<button class="b" id="cl">Закрыть</button></div>';document.body.appendChild(m);m.onclick=e=>{if(e.target==m)m.remove()};m.querySelector('#cl').onclick=()=>m.remove()}
@@ -360,6 +378,7 @@ class Pet{
   if(c>=3){this.pleased();return}
   if(this.st==='sleep'){this.setSt('sit',2200);this.say(this.k==='cat'?'Ммм? Я не сплю!':'Пи?');return}
   this.setSt('sit',2600);const r=Math.random();
+  if(g){if(r<.25){this.setSt('wave',2400);this.say('Привет, детектив! 💚',2200)}else if(r<.5){this.setSt('dance',2800);this.say('Умею и так!');this.fx('✨',4)}else if(r<.72){this.setSt('laugh',2000);this.say('Хе-хе!');this.fx('💚',3)}else if(r<.9){this.say('Поймай меня!');this.walkTo(this.x<innerWidth/2?maxX(this.W):0,'run')}else{this.say(this.phr());this.jump(false)}return}
   if(r<.4){this.say(this.phr());this.jump(false)}
   else if(r<.7)this.say(this.phr());
   else if(r<.88){this.say(g?'Хе-хе!':'Мур!',1500);this.fx(g?'💚':'💛',2)}
@@ -401,7 +420,10 @@ const Decor={el:null,
 function nearCat(){const c=state.cat;return c?Math.min(maxX(70),Math.max(0,c.x+R(-60,60))):R(0,maxX(70))}
 function setDay(n){n=Math.max(0,Math.floor(n));const prev=state.n,anim=prev>=0&&Math.abs(n-prev)<=1&&!reduce;state.n=n;Decor.render(n);
  if(n>=G.grinchDay){
-  [state.cat,...state.kittens].forEach(p=>{if(p)anim?p.leave():p.destroy()});state.cat=null;state.kittens=[];
+  if(!state.cat)state.cat=new Pet('cat',{scale:1,pop:anim});else state.cat.setScale(1);
+  const want=innerWidth<480?2:3;
+  while(state.kittens.length>want)state.kittens.pop().destroy();
+  while(state.kittens.length<want){const i=state.kittens.length,k=new Pet('kitten',{scale:.56+(i%2?.04:0),c:KC[i%KC.length],x:nearCat(),follow:()=>state.cat,pop:anim});state.kittens.push(k);if(anim){k.say('Мур! 🎄',1600);k.fx('✨',3)}}
   if(!state.grinch){const left=Math.random()<.5,g=state.grinch=new Pet('grinch',{scale:1,x:anim?(left?-150:innerWidth+40):R(0,maxX(110))});
    if(anim){g.walkTo(innerWidth*R(.3,.6),'walk',true);g.onArrive=()=>{g.setSt('wave',3200);g.say('С Новым годом, Ясмина!',3200);g.fx('💚',5)}}}
  }else{
@@ -419,7 +441,7 @@ let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(pending!==null&&!document.querySelector('.md')){const b=pending;pending=null;doCheer(b)}
  for(const p of list.slice())p.step(now,dt);requestAnimationFrame(loop)}
-function info(n){n=Math.max(0,n);const d=new Date(startDate[0],startDate[1],startDate[2]+n),gr=n>=G.grinchDay,sc=Math.min(1,G.min+(1-G.min)*n/G.growEnd),kc=gr?0:Math.max(0,Math.floor((n-G.growEnd)/G.every)),NAMES=['серый','белый','чёрный','сиреневый'];
+function info(n){n=Math.max(0,n);const d=new Date(startDate[0],startDate[1],startDate[2]+n),gr=n>=G.grinchDay,sc=Math.min(1,G.min+(1-G.min)*n/G.growEnd),kc=gr?(innerWidth<480?2:3):Math.max(0,Math.floor((n-G.growEnd)/G.every)),NAMES=['серый','белый','чёрный','сиреневый'];
  return{date:d,grinch:gr,catScale:sc,kittens:kc,kittenNames:NAMES.slice(0,kc),treeScale:.4+.6*Math.min(1,n/G.grinchDay),baubles:Math.max(0,Math.min(10,n-2)),garland:n>=7,lights:n>=9,star:n>=12,gifts:Math.max(0,Math.min(8,Math.floor((n-2)/2)+1))}}
 return{
  init(o){o=o||{};startDate=o.start||startDate;Decor.build();setDay(o.manual?(o.day||0):dayNow());
