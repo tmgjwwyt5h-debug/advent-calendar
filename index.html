@@ -191,9 +191,11 @@ const D=[
 ["Исчезнувшие следы","Всю ночь шёл снег, а утром на месте преступления ничего не осталось.","Что падает с неба зимой, но тает на ладони?",["снежин","снег"],"У каждой такой ледяной звёздочки свой узор.","Остался всего один день."],
 ["Последняя минута","Часы приближаются к полуночи. Все улики собраны, но Гринч оставил последнюю загадку.","Что принято загадывать под бой курантов?",["желан","мечт"],"То, чего ты больше всего хочешь в новом году.","Пусть всё, о чём ты мечтаешь, сбудется. С Новым годом, моя любимая! 💛"]];
 const AN=['510','гринч','аскар','квиз','горы','1 декабря','6 (или six)','12','Финес и Ферб','23','Амир подарил шампунь','время','улика','кодовое слово (по умолчанию «котик»): Аскар говорит его по телефону','карта','пятница','Аскар','слойка с яблоком и корицей','узел','17','обед (или ужин)','духов',"ёлка","зелёная","Билл Шифр","снег / снежинка","желание"];
-const T='ЯСМИНАЯЛЮБЛЮТЕБЯВСЕГДАМИЛАЯ'.split(''),G=[6,1,5,4,6,5],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const T='ЯСМИНА,ЯТЕБЯЛЮБЛЮНАВСЕГДА!♥'.split(''),G=[7,1,4,5,9,1],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const $=s=>document.querySelector(s),nz=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,'');
 let S={d:{},h:{}};try{S=JSON.parse(localStorage.getItem((location.hash=='#test'?'adv27t':'adv27y'))||'')||S}catch(e){}
+// Дни с 5 по 25 декабря уже пройдены. Сохраняем на любом устройстве.
+if(location.hash!=='#test'){for(let i=0;i<21;i++)S.d[i]=1;try{localStorage.setItem('adv27y',JSON.stringify(S))}catch(e){}}
 const save=()=>{try{localStorage.setItem((location.hash=='#test'?'adv27t':'adv27y'),JSON.stringify(S))}catch(e){}syncPush()};
 const syncBase=()=>location.hash=='#test'||!CFG.sync?'':CFG.sync.replace(/\/+$/,'')+'/adv27';
 let syncDirty=false,syncFirst=true;
@@ -208,7 +210,7 @@ const cnt=()=>Object.keys(S.d).length;
 function R(){const n=cnt();let h='<h1>Дело № 2027</h1><p class="sub">Для детектива '+CFG.to+' · от '+CFG.from+'</p><div class="bar"><i style="width:'+n/D.length*100+'%"></i></div><div class="grid">';
 D.forEach((d,i)=>{const s=S.d[i]?'ok':isOpen(i)?'av':'lk';h+='<button class="dr '+s+'" data-i="'+i+'" aria-label="День '+(i+CFG.n0)+'">'+(i+CFG.n0)+'<small>'+(s=='ok'?T[i]:s=='av'?'открыть':lbl(i))+'</small></button>'});
 h+='</div><p class="ph">Послание из улик</p><div class="msg">';let k=0;G.forEach(g=>{h+='<div class="w">';for(let j=0;j<g;j++,k++)h+='<span>'+(S.d[k]?T[k]:'·')+'</span>';h+='</div>'});h+='</div>';
-if(n==D.length)h+='<div class="fin"><h2>Дело раскрыто!</h2><p>'+CFG.to+', я люблю тебя всегда, милая.</p><p>'+CFG.gift+'</p></div>';
+if(n==D.length)h+='<div class="fin"><h2>Дело раскрыто!</h2><p>'+CFG.to+', я тебя люблю навсегда.</p><p>'+CFG.gift+'</p></div>';
 $('#app').innerHTML=h;document.querySelectorAll('.dr').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(S.d[i]||isOpen(i))day(i);else if(!isOpen(i))b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],200)});
 $('#tb').innerHTML=test?'<div class="test">Режим проверки: все двери открыты, ответы можно подсмотреть <button class="b g" id="ov" style="padding:2px 10px;font-size:12px;margin:0 0 0 8px;color:#fff">Все задания списком</button><button class="b g" id="rs" style="padding:2px 10px;font-size:12px;margin:0 0 0 8px;color:#fff">Сбросить</button></div>':'';if(test){$('#rs').onclick=()=>{S={d:{},h:{}};save();syncWipe();R()};$('#ov').onclick=ovw}}
 function ovw(){document.querySelectorAll('.md').forEach(e=>e.remove());const m=document.createElement('div');m.className='md';m.innerHTML='<div class="mc"><h2>Все '+D.length+' заданий</h2>'+D.map((d,i)=>'<h3 style="margin:1.2em 0 .2em;color:#e3b25c">День '+(i+CFG.n0)+' · '+lbl(i)+' · '+d[0]+'</h3><p style="margin:.2em 0">'+d[1]+'</p><div class="q">'+d[2]+'</div>'+(d[6]?'<img src="'+PH[d[6]]+'" alt="Ребус">':'')+'<p style="margin:.2em 0"><b>Ответ:</b> '+AN[i]+'<br><span style="color:#98a2bd">Подсказка: '+d[4]+' · Буква: «'+T[i]+'»</span></p>').join('')+'<button class="b" id="cl">Закрыть</button></div>';document.body.appendChild(m);m.onclick=e=>{if(e.target==m)m.remove()};m.querySelector('#cl').onclick=()=>m.remove()}
